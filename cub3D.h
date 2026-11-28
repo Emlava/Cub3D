@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 17:38:48 by elara-va          #+#    #+#             */
-/*   Updated: 2026/11/27 18:17:04 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/11/28 17:25:09 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -97,7 +97,7 @@ typedef struct s_texture
 {
 	void	*id;
 	int		size[2];
-	int		offset[2];
+	double	offset[2];
 	char	*addr;
 	int		bits_per_pixel;
 	int		size_line;

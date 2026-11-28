@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 10:58:34 by elara-va          #+#    #+#             */
-/*   Updated: 2026/11/27 19:35:16 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/11/28 17:45:12 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,41 +23,36 @@ static void	correct_fishbowl_effect(t_player_res *player)
 	return ;
 }
 
-// static void	determine_texture_of_wall(t_column *column, t_player_res *player,
-// 	t_mlx_res *mlx_res)
-// {
-// 	if (column->e_wall_type == NORTH)
-// 	{
-// 		column->texture = &mlx_res->north;
-// 		// Check rounding
-// 		column->texture->offset[X]
-// 			= (int)player->curr_h_wall_intersection[X]
-// 			% WORLD_SIDE_LENGTH * (column->texture->bits_per_pixel / 8);
-// 	}
-// 	else if (column->e_wall_type == SOUTH)
-// 	{
-// 		column->texture = &mlx_res->south;
-// 		column->texture->offset[X]
-// 			= (int)player->curr_h_wall_intersection[X]
-// 			% WORLD_SIDE_LENGTH * (column->texture->bits_per_pixel / 8);
-// 	}
-// 	else if (column->e_wall_type == WEST)
-// 	{
-// 		column->texture = &mlx_res->west;
-// 		column->texture->offset[X]
-// 			= (int)player->curr_v_wall_intersection[Y]
-// 			% WORLD_SIDE_LENGTH * (column->texture->bits_per_pixel / 8);
-// 	}
-// 	else
-// 	{
-// 		column->texture = &mlx_res->east;
-// 		column->texture->offset[X]
-// 			= (int)player->curr_v_wall_intersection[Y]
-// 			% WORLD_SIDE_LENGTH * (column->texture->bits_per_pixel / 8);
-// 	}
-// 	column->texture->offset[Y] = 0;
-// 	return ;
-// }
+static void	determine_texture_of_wall(t_column *column, t_player_res *player,
+	t_mlx_res *mlx_res)
+{
+	if (column->e_wall_type == NORTH)
+	{
+		column->texture = &mlx_res->north;
+		column->texture->offset[X]
+			= (int)player->curr_h_wall_intersection[X] % WORLD_SIDE_LENGTH;
+	}
+	else if (column->e_wall_type == SOUTH)
+	{
+		column->texture = &mlx_res->south;
+		column->texture->offset[X]
+			= (int)player->curr_h_wall_intersection[X] % WORLD_SIDE_LENGTH;
+	}
+	else if (column->e_wall_type == WEST)
+	{
+		column->texture = &mlx_res->west;
+		column->texture->offset[X]
+			= (int)player->curr_v_wall_intersection[Y] % WORLD_SIDE_LENGTH;
+	}
+	else
+	{
+		column->texture = &mlx_res->east;
+		column->texture->offset[X]
+			= (int)player->curr_v_wall_intersection[Y] % WORLD_SIDE_LENGTH;
+	}
+	column->texture->offset[Y] = 0;
+	return ;
+}
 
 static void	draw_pixel(t_img *img, int x, int y, int color)
 {
@@ -69,25 +64,27 @@ static void	draw_pixel(t_img *img, int x, int y, int color)
 }
 
 static void	draw_wall_slice(int projected_wall_height, t_mlx_res *mlx_res,
-	t_column *column)
+	t_column *column, int wall_units_outside_window)
 {
 	int			i;
 	int			color;
-	// t_texture	*texture;
+	t_texture	*texture;
+	double		texture_y_step;
 	
 	i = 0;
-	// texture = column->texture;
-	//
-	color = 0x64483c;
-	//
+	texture = column->texture;
+	texture_y_step = (double)texture->size[Y] / projected_wall_height;
+	if (wall_units_outside_window)
+		texture->offset[Y] += wall_units_outside_window * texture_y_step;
 	while (i < projected_wall_height && column->y < mlx_res->window_size[Y])
 	{
-		// color = *((unsigned int*)(texture->addr + texture->offset[Y]
-		// 	+ texture->offset[X]));
+		color = *((unsigned int*)(texture->addr
+			+ (int)texture->offset[Y] * texture->size_line
+			+ (int)texture->offset[X] * (texture->bits_per_pixel / 8)));
 		draw_pixel(&mlx_res->img, column->nbr, column->y, color);
 		column->y += 1;
 		i += 1;
-		// column->texture->offset[Y] += column->texture->size_line;
+		texture->offset[Y] += texture_y_step;
 	}
 	return ;
 }
@@ -97,6 +94,7 @@ static void	draw_column(t_mlx_res *mlx_res, t_player_res *player, t_map_res *map
 {
 	int	projected_wall_height;
 	int	wall_start_position;
+	int	wall_units_outside_window;
 	
 	projected_wall_height = round((WORLD_SIDE_LENGTH / player->curr_r_length)
 		* player->d_to_proj_plane);
@@ -104,7 +102,12 @@ static void	draw_column(t_mlx_res *mlx_res, t_player_res *player, t_map_res *map
 	wall_start_position = (mlx_res->window_size[Y] / 2)
 		- (projected_wall_height / 2);
 	if (wall_start_position < 0) // Projected wall is taller than screen
+	{
+		wall_units_outside_window = -wall_start_position;
 		wall_start_position = 0;
+	}
+	else
+		wall_units_outside_window = 0;
 	column->y = 0;
 
 	// Draw ceiling slice
@@ -114,8 +117,9 @@ static void	draw_column(t_mlx_res *mlx_res, t_player_res *player, t_map_res *map
 		column->y += 1;
 	}
 	
-	// determine_texture_of_wall(column, player, mlx_res);
-	draw_wall_slice(projected_wall_height, mlx_res, column);
+	determine_texture_of_wall(column, player, mlx_res);
+	draw_wall_slice(projected_wall_height, mlx_res, column,
+		wall_units_outside_window);
 
 	// Draw floor slice
 	while (column->y < mlx_res->window_size[Y])
