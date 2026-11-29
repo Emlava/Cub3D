@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/25 17:22:49 by elara-va          #+#    #+#             */
-/*   Updated: 2026/11/19 11:36:02 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/11/29 18:43:21 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,7 +100,7 @@ int	get_color(char *line, t_map_res *map_res, char c)
 	}
 	if (i < 3)
 		return (-1);
-	if (c == 'C')	
+	if (c == 'C')
 		map_res->ceiling = rgb_to_single_int(rgb);
 	else
 		map_res->floor = rgb_to_single_int(rgb);

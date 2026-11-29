@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 17:55:47 by elara-va          #+#    #+#             */
-/*   Updated: 2026/11/27 18:25:59 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/11/29 18:44:14 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,9 +35,9 @@ int	cast_ray(t_player_res *player, t_map_res *map_res)
 	check_vertical_intersections(player, map_res,
 		ray_angle_in_rad);
 	distance_h = d_from_player_to_wall(player->coords,
-		player->curr_h_wall_intersection);
+			player->curr_h_wall_intersection);
 	distance_v = d_from_player_to_wall(player->coords,
-		player->curr_v_wall_intersection);
+			player->curr_v_wall_intersection);
 	if (distance_h < distance_v)
 	{
 		player->curr_r_length = distance_h;
