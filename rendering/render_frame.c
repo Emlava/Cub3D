@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 10:58:34 by elara-va          #+#    #+#             */
-/*   Updated: 2026/11/28 17:45:12 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/11/29 18:05:27 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,10 +70,13 @@ static void	draw_wall_slice(int projected_wall_height, t_mlx_res *mlx_res,
 	int			color;
 	t_texture	*texture;
 	double		texture_y_step;
+	double		texture_x_step;
 	
 	i = 0;
 	texture = column->texture;
 	texture_y_step = (double)texture->size[Y] / projected_wall_height;
+	texture_x_step = (double)texture->size[X] / WORLD_SIDE_LENGTH;
+	texture->offset[X] *= texture_x_step;
 	if (wall_units_outside_window)
 		texture->offset[Y] += wall_units_outside_window * texture_y_step;
 	while (i < projected_wall_height && column->y < mlx_res->window_size[Y])
