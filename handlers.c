@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 20:04:56 by elara-va          #+#    #+#             */
-/*   Updated: 2026/11/26 22:31:34 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/11/29 18:42:27 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,8 @@ static t_bool	player_outside_the_map(int grid_coords[2], t_map_res *map_res)
 		return (TRUE);
 	return (FALSE);	
 }
+
+// LEFT OFF HERE: Bug with north and west walls
 
 // Check new coords are not inside a wall
 // If both coords are inside a wall, no new frame is rendered
