@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 10:58:34 by elara-va          #+#    #+#             */
-/*   Updated: 2026/11/29 19:14:08 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/11/30 20:28:13 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -99,8 +99,14 @@ static void	draw_column(t_mlx_res *mlx_res, t_player_res *player, t_map_res *map
 	int	wall_start_position;
 	int	wall_units_outside_window;
 	
+	// if (player->curr_r_length < 1)
+	// 	player->curr_r_length = 1;
 	projected_wall_height = round((WORLD_SIDE_LENGTH / player->curr_r_length)
 		* player->d_to_proj_plane);
+	//
+	if (column->nbr == 0)
+		printf("Current ray length: %f, Projected wall height: %d\n", player->curr_r_length, projected_wall_height);
+	//
 
 	wall_start_position = (mlx_res->window_size[Y] / 2)
 		- (projected_wall_height / 2);

@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 20:04:56 by elara-va          #+#    #+#             */
-/*   Updated: 2026/11/29 18:42:27 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/11/30 20:49:12 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,8 +27,6 @@ static t_bool	player_outside_the_map(int grid_coords[2], t_map_res *map_res)
 	return (FALSE);	
 }
 
-// LEFT OFF HERE: Bug with north and west walls
-
 // Check new coords are not inside a wall
 // If both coords are inside a wall, no new frame is rendered
 // If only one coord is inside a wall, the one that is not is assigned
@@ -44,43 +42,27 @@ static int	determine_new_coords(t_player_res *player, t_map_res *map_res,
 	x_step = UNITS_PER_STEP * cos(angle_of_mov);
 	y_step = UNITS_PER_STEP * sin(angle_of_mov);
 
-	// grid_coords[X] = round((player->coords[X] + x_step) / WORLD_SIDE_LENGTH);
-	// grid_coords[Y] = round(player->coords[Y] / WORLD_SIDE_LENGTH);
-	// while ((int)x_step && (player_outside_the_map(grid_coords, map_res)
-	// 	|| wall_check(grid_coords, map_res->map)))
-	// {
-	// 	if (x_step > 0)
-	// 		x_step -= 1;
-	// 	else
-	// 		x_step += 1;
-	// 	grid_coords[X] = round((player->coords[X] + x_step) / WORLD_SIDE_LENGTH);
-	// }
-
-	// grid_coords[X] = round(player->coords[X] / WORLD_SIDE_LENGTH);
-	// grid_coords[Y] = round((player->coords[Y] - y_step) / WORLD_SIDE_LENGTH);
-	// while ((int)y_step && (player_outside_the_map(grid_coords, map_res)
-	// 	|| wall_check(grid_coords, map_res->map)))
-	// {
-	// 	if (y_step > 0)
-	// 		y_step -= 1;
-	// 	else
-	// 		y_step += 1;
-	// 	grid_coords[Y] = round((player->coords[Y] - y_step) / WORLD_SIDE_LENGTH);
-	// }
-	//
-	grid_coords[X] = round((player->coords[X] + x_step) / WORLD_SIDE_LENGTH);
-	grid_coords[Y] = round((player->coords[Y] - y_step) / WORLD_SIDE_LENGTH);
-	//
+	// LEFT OFF HERE:
+	// While the player plus or minus (depending on angle of movment) COLLISION_MARGIN
+	// are inside a wall and the altered coords (curr coords +- COLLISION_MARGIN)
+	// are not equal to the current player coords, add or substract (depending on
+	// the angle of movement) 1 to x and y player coords
+	
+	// Test separately with x and y so that we know if one of them cannot move but the other can
+	grid_coords[X] = (player->coords[X] + x_step) / WORLD_SIDE_LENGTH;
+	grid_coords[Y] = (player->coords[Y] - y_step) / WORLD_SIDE_LENGTH;
 	if (!player_outside_the_map(grid_coords, map_res) && !wall_check(grid_coords, map_res->map))
 	{
 		player->coords[X] += x_step;
 		player->coords[Y] -= y_step;
 	}
+	//
 	else
 	{
 		printf("Wall hit\n");
 		return (INVALID_MOVEMENT);
 	}
+	//
 
 	//
 	printf("step_x: %f, step_y: %f, player_x: %f, player_y: %f, grid_x: %d, grid_y: %d\n", x_step, y_step,

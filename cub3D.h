@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 17:38:48 by elara-va          #+#    #+#             */
-/*   Updated: 2026/11/28 17:25:09 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/11/30 20:22:53 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,10 @@
 # define WORLD_SIDE_LENGTH 64
 # define PLAYERS_HEIGHT 32
 # define FOV 60
-# define ROTATION_SPEED 2
-# define UNITS_PER_STEP 10
+# define ROTATION_SPEED 4
+# define UNITS_PER_STEP 16 // Never more than WORLD_SIDE_LENGTH
+# define COLLISION_MARGIN 2 // Needed so that a ray length of less that 1
+// doesn't result in a division by 0
 # define MALLOC_FAILURE -2
 # define INVALID_MOVEMENT 1
 
