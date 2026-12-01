@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 18:38:07 by elara-va          #+#    #+#             */
-/*   Updated: 2026/10/31 12:14:46 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/12/01 21:47:17 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,5 +63,4 @@ void	remove_trailing_empty_rows(t_map_res *map_res, int y)
 		map_res->nbr_of_rows--;
 		y--;
 	}
-	return ;
 }

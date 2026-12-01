@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/25 12:43:37 by elara-va          #+#    #+#             */
-/*   Updated: 2026/11/20 15:28:44 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/12/01 21:47:46 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,6 @@ static void	init_map_res(t_map_res *map_res)
 	map_res->map = NULL;
 	map_res->nbr_of_rows = 0;
 	map_res->size_of_longest_row = 0;
-	return ;
 }
 
 static t_bool	file_extension_check(char *file)
@@ -68,7 +67,6 @@ static void	store_file_info(int fd, t_map_res *map_res, t_player_res *player)
 	map_res->first_line_of_map = line_count;
 	store_map(line, map_res, fd);
 	parse_map(map_res, player);
-	return ;
 }
 
 void	process_file(int ac, char *av[], t_map_res *map_res,
@@ -90,5 +88,4 @@ void	process_file(int ac, char *av[], t_map_res *map_res,
 	}
 	init_map_res(map_res);
 	store_file_info(fd, map_res, player);
-	return ;
 }

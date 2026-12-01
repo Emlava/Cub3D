@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 14:43:01 by elara-va          #+#    #+#             */
-/*   Updated: 2026/11/27 18:22:21 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/12/01 21:48:48 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@ static void	find_nearest_intersection(t_player_res *player,
 	player->curr_v_wall_intersection[Y] = player->coords[Y]
 		+ (player->coords[X] - player->curr_v_wall_intersection[X])
 		* tan(ray_angle_in_rad);
-	return ;
 }
 
 static void	define_grid_coords(t_player_res *player, int grid_coords[2])
@@ -41,7 +40,6 @@ static void	define_grid_coords(t_player_res *player, int grid_coords[2])
 		grid_coords[X] = player->curr_v_wall_intersection[X]
 		/ WORLD_SIDE_LENGTH;
 	grid_coords[Y] = player->curr_v_wall_intersection[Y] / WORLD_SIDE_LENGTH;
-	return ;
 }
 
 // cf. determine_steps from horizontal_intersections.c
@@ -56,7 +54,6 @@ static void	determine_steps(double *x_step, double *y_step, double curr_r_angle,
 		*x_step = WORLD_SIDE_LENGTH;
 		*y_step = -(*y_step);
 	 }
-	return ;
 }
 
 void	check_vertical_intersections(t_player_res *player, t_map_res *map_res,
@@ -84,5 +81,4 @@ void	check_vertical_intersections(t_player_res *player, t_map_res *map_res,
 		player->curr_v_wall_intersection[Y] += y_step;
 		define_grid_coords(player, grid_coords);
 	}
-	return ;
 }

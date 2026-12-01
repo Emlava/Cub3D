@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/01 19:40:34 by elara-va          #+#    #+#             */
-/*   Updated: 2026/10/10 21:56:48 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/12/01 21:47:56 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,7 +40,6 @@ static void	store_and_update_line(t_map_buff *node, t_map_res *map_res,
 	if (row_len > map_res->size_of_longest_row)
 		map_res->size_of_longest_row = row_len;
 	*line = get_next_line(fd);
-	return ;
 }
 
 static void	copy_and_space_pad_row(t_map_buff *map_buff, t_map_res *map_res,
@@ -81,7 +80,6 @@ static void	copy_map_from_buff(t_map_res *map_res, t_map_buff *map_buff)
 		map_buff = map_buff->next;
 	}
 	map_res->map[i] = NULL;
-	return ;
 }
 
 void	store_map(char *line, t_map_res *map_res, int fd)
@@ -107,5 +105,4 @@ void	store_map(char *line, t_map_res *map_res, int fd)
 	close(fd);
 	copy_map_from_buff(map_res, map_buff);
 	free_map_buff(map_buff);
-	return ;
 }

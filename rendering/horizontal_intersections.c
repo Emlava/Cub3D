@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/15 14:03:24 by elara-va          #+#    #+#             */
-/*   Updated: 2026/11/29 18:47:41 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/12/01 21:48:21 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,6 @@ static void	find_nearest_intersection(t_player_res *player,
 	player->curr_h_wall_intersection[X] = player->coords[X]
 		+ (player->coords[Y] - player->curr_h_wall_intersection[Y])
 		/ tan(ray_angle_in_rad);
-	return ;
 }
 
 static void	define_grid_coords(t_player_res *player, int grid_coords[2])
@@ -41,7 +40,6 @@ static void	define_grid_coords(t_player_res *player, int grid_coords[2])
 	else
 		grid_coords[Y] = player->curr_h_wall_intersection[Y]
 			/ WORLD_SIDE_LENGTH;
-	return ;
 }
 
 // The signed is flipped for x_step if we're facing down, as the tangent
@@ -59,7 +57,6 @@ static void	determine_steps(double *x_step, double *y_step, double curr_r_angle,
 	}
 	else
 		*y_step = -WORLD_SIDE_LENGTH;
-	return ;
 }
 
 void	check_horizontal_intersections(t_player_res *player, t_map_res *map_res,
@@ -88,5 +85,4 @@ void	check_horizontal_intersections(t_player_res *player, t_map_res *map_res,
 		player->curr_h_wall_intersection[Y] += y_step;
 		define_grid_coords(player, grid_coords);
 	}
-	return ;
 }

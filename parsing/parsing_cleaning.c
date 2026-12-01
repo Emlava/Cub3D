@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   cleaning.c                                         :+:      :+:    :+:   */
+/*   parsing_cleaning.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/25 11:23:12 by elara-va          #+#    #+#             */
-/*   Updated: 2026/11/06 10:54:09 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/12/01 21:47:36 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -31,7 +31,6 @@ void	free_map_res(t_map_res *map_res)
 			free(map_res->map[i++]);
 		free(map_res->map);
 	}
-	return ;
 }
 
 void	free_map_buff(t_map_buff *map_buff)
@@ -46,5 +45,4 @@ void	free_map_buff(t_map_buff *map_buff)
 		map_buff = map_buff->next;
 		free(tmp);
 	}
-	return ;
 }

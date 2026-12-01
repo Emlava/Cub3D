@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/02 10:33:15 by elara-va          #+#    #+#             */
-/*   Updated: 2026/11/15 13:51:40 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/12/01 21:47:29 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,7 +32,6 @@ static void	check_enclosure(t_map_res *map_res, int x, int y,
 			"was placed next to an open space\n", curr_file_line, x + 1);
 		exit(EXIT_FAILURE);
 	}
-	return ;
 }
 
 static void	set_players_position(int x, int y, t_player_res *player,
@@ -48,7 +47,6 @@ static void	set_players_position(int x, int y, t_player_res *player,
 		player->viewing_angle = 180;
 	else if (direction == 'E')
 		player->viewing_angle = 0;
-	return ;
 }
 
 static void	parse_row(t_map_res *map_res, int row, int curr_file_line,
@@ -99,7 +97,6 @@ static void	check_for_content_after_map(t_map_res *map_res, int *curr_row,
 		(*curr_row)++;
 		curr_file_line++;
 	}
-	return ;
 }
 
 void	parse_map(t_map_res *map_res, t_player_res *player)
@@ -121,5 +118,4 @@ void	parse_map(t_map_res *map_res, t_player_res *player)
 		check_for_content_after_map(map_res, &curr_row, curr_file_line);
 	check_player_is_present(player->coords[X], map_res);
 	remove_trailing_empty_rows(map_res, --curr_row);
-	return ;
 }

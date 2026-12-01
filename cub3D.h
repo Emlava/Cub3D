@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 17:38:48 by elara-va          #+#    #+#             */
-/*   Updated: 2026/11/30 20:22:53 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/12/01 21:37:54 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,16 +32,14 @@
 # define TRUE 1
 # define X 0
 # define Y 1
-# define PI 3.14159
 # define WORLD_SIDE_LENGTH 64
-# define PLAYERS_HEIGHT 32
 # define FOV 60
 # define ROTATION_SPEED 4
 # define UNITS_PER_STEP 16 // Never more than WORLD_SIDE_LENGTH
-# define COLLISION_MARGIN 2 // Needed so that a ray length of less that 1
+# define COLLISION_MARGIN 16 // Needed so that a ray length of less that 1
 // doesn't result in a division by 0
 # define MALLOC_FAILURE -2
-# define INVALID_MOVEMENT 1
+# define INVALID_MOVEMENT -2
 
 // Things to free/close/destroy
 // -mlx_id
@@ -197,6 +195,7 @@ t_bool	is_inside_the_map(int grid_coords[2], t_map_res *map_res,
 			double intersection[2]);
 
 // utils.c
+double	normalize_angle_in_degrees(double angle);
 double	degrees_to_rad(double degrees);
 t_bool	wall_check(int grid_coords[2], char **map);
 

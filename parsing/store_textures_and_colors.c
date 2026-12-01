@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/01 19:36:52 by elara-va          #+#    #+#             */
-/*   Updated: 2026/11/19 10:52:07 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/12/01 21:48:03 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,6 @@ static void	check_for_missing_fields(char *line, t_map_res *map_res)
 		free_map_res(map_res);
 		exit(EXIT_FAILURE);
 	}
-	return ;
 }
 
 static void	check_for_invalid_texture_path(char *line, t_map_res *map_res)
@@ -78,7 +77,6 @@ static void	check_for_invalid_texture_path(char *line, t_map_res *map_res)
 		close(fd);
 		i++;
 	}
-	return ;
 }
 
 void	store_textures_and_colors(char **line, t_map_res *map_res,
@@ -108,5 +106,4 @@ void	store_textures_and_colors(char **line, t_map_res *map_res,
 	}
 	check_for_missing_fields(*line, map_res);
 	check_for_invalid_texture_path(*line, map_res);
-	return ;
 }

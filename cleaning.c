@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 14:47:50 by elara-va          #+#    #+#             */
-/*   Updated: 2026/11/20 15:12:08 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/12/01 21:46:20 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,7 +36,6 @@ void	destroy_mlx_res(t_mlx_res *mlx_res)
 		mlx_destroy_window(mlx_res->mlx_id, mlx_res->win);
 	mlx_destroy_display(mlx_res->mlx_id);
 	free(mlx_res->mlx_id);
-	return ;
 }
 
 void	clean_and_exit(t_mlx_res *mlx_res, t_map_res *map_res, int exit_status)
