@@ -1,7 +1,7 @@
-NO    	 maps/textures/pines_1.xpm
-SO  	maps/textures/pines_2.xpm
-WE maps/textures/pines_3.xpm
-EA maps/textures/pines_4.xpm
+NO    	 maps/textures/stock_texture_1.xpm
+SO  	maps/textures/stock_texture_2.xpm
+WE maps/textures/stock_texture_3.xpm
+EA maps/textures/stock_texture_4.xpm
 C 0,0,45
 F 32,32,32
 
@@ -10,8 +10,8 @@ F 32,32,32
 1000000000000000000000001
 1000000000000000000000001
 1000000000000000000000001
+10000000000S0000000000001
 1000000000000000000000001
-100000000000S000000000001
 1000000000000000000000001
 1000000000000000000000001
 1000000000000000000000001

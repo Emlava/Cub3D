@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   handlers.c                                         :+:      :+:    :+:   */
+/*   movement_handler.c                                 :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 20:04:56 by elara-va          #+#    #+#             */
-/*   Updated: 2026/12/01 21:40:22 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:26:29 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ static int	determine_x(t_player_res *player, char **map, double angle_of_mov)
 	double	x_step;
 	double	potential_new_x;
 	int		grid_coords[2];
-	
+
 	x_step = UNITS_PER_STEP * cos(degrees_to_rad(angle_of_mov));
 	grid_coords[Y] = player->coords[Y] / WORLD_SIDE_LENGTH;
 	if (angle_of_mov < 90 || angle_of_mov > 270)
@@ -103,8 +103,8 @@ static int	determine_new_coords(t_player_res *player, t_map_res *map_res,
 {
 	int		ret;
 
-	ret = determine_x(player, map_res->map, angle_of_mov);	
-	ret += determine_y(player, map_res->map, angle_of_mov);	
+	ret = determine_x(player, map_res->map, angle_of_mov);
+	ret += determine_y(player, map_res->map, angle_of_mov);
 	return (ret);
 }
 
@@ -138,32 +138,11 @@ int	movement(int keycode, void *params)
 			angle_of_mov = params_ptr->player->viewing_angle - 180;
 		else
 			return (0);
-		
 		angle_of_mov = (int)normalize_angle_in_degrees((double)angle_of_mov);
 		if (determine_new_coords(params_ptr->player, params_ptr->map_res,
-			angle_of_mov) == INVALID_MOVEMENT)
+				angle_of_mov) == INVALID_MOVEMENT)
 			return (0);
 	}
 	render_frame(params_ptr->player, params_ptr->mlx_res, params_ptr->map_res);
-	return (0);
-}
-
-int	esc_exit(int keycode, void *params)
-{
-	t_params	*params_ptr;
-
-	if (keycode != XK_Escape)
-		return (0);
-	params_ptr = (t_params *)params;
-	clean_and_exit(params_ptr->mlx_res, params_ptr->map_res, EXIT_SUCCESS);
-	return (0);
-}
-
-int	cross_exit(void *params)
-{
-	t_params	*params_ptr;
-
-	params_ptr = (t_params *)params;
-	clean_and_exit(params_ptr->mlx_res, params_ptr->map_res, EXIT_SUCCESS);
 	return (0);
 }

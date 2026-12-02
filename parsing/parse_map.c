@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/02 10:33:15 by elara-va          #+#    #+#             */
-/*   Updated: 2026/12/01 21:47:29 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:19:04 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,8 +28,9 @@ static void	check_enclosure(t_map_res *map_res, int x, int y,
 		|| orthogonal_space(map_res->map, x, y))
 	{
 		free_map_res(map_res);
-		ft_dprintf(2, "Error\nA walkable square (0) in line %d, column %d, "
-			"was placed next to an open space\n", curr_file_line, x + 1);
+		ft_dprintf(2, "Error\nA walkable square in line %d, column %d, "
+			"is placed next to an open space in the map\n",
+			curr_file_line, x + 1);
 		exit(EXIT_FAILURE);
 	}
 }

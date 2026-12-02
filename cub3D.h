@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 17:38:48 by elara-va          #+#    #+#             */
-/*   Updated: 2026/12/01 21:37:54 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:27:37 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,8 +36,8 @@
 # define FOV 60
 # define ROTATION_SPEED 4
 # define UNITS_PER_STEP 16 // Never more than WORLD_SIDE_LENGTH
-# define COLLISION_MARGIN 16 // Needed so that a ray length of less that 1
-// doesn't result in a division by 0
+# define COLLISION_MARGIN 16 // At least 1. Needed so that a ray length
+// of less than 1 doesn't result in a division by 0
 # define MALLOC_FAILURE -2
 # define INVALID_MOVEMENT -2
 
@@ -194,18 +194,26 @@ void	check_vertical_intersections(t_player_res *player, t_map_res *map_res,
 t_bool	is_inside_the_map(int grid_coords[2], t_map_res *map_res,
 			double intersection[2]);
 
+// rendering/frame_utils.c
+void	correct_fishbowl_effect(t_player_res *player);
+void	determine_texture_of_wall(t_column *column, t_player_res *player,
+			t_mlx_res *mlx_res);
+void	draw_pixel(t_img *img, int x, int y, int color);
+
 // utils.c
 double	normalize_angle_in_degrees(double angle);
 double	degrees_to_rad(double degrees);
 t_bool	wall_check(int grid_coords[2], char **map);
 
-// handlers.h
-int		movement(int keycode, void *params);
-int		esc_exit(int keycode, void *params);
-int		cross_exit(void *params);
-
 // cleaning.c
 void	destroy_mlx_res(t_mlx_res *mlx_res);
 void	clean_and_exit(t_mlx_res *mlx_res, t_map_res *map_res, int exit_status);
+
+// movement_handler.c
+int		movement(int keycode, void *params);
+
+// exit_handlers.c
+int		esc_exit(int keycode, void *params);
+int		cross_exit(void *params);
 
 #endif

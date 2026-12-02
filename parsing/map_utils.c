@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/12 18:38:07 by elara-va          #+#    #+#             */
-/*   Updated: 2026/12/01 21:47:17 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/12/02 18:15:49 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ void	check_player_is_present(int player_coord_x, t_map_res *map_res)
 	if (player_coord_x != -1)
 		return ;
 	free_map_res(map_res);
-	ft_dprintf(2, "Error\nNo player found\n");
+	ft_dprintf(2, "Error\nNo player found in the map\n");
 	exit (EXIT_FAILURE);
 }
 

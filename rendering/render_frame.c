@@ -6,58 +6,20 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 10:58:34 by elara-va          #+#    #+#             */
-/*   Updated: 2026/12/01 21:48:31 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/12/02 19:14:52 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../cub3D.h"
 
-static void	correct_fishbowl_effect(t_player_res *player)
+static void	draw_ceiling(t_column *column, int wall_start_position, t_img *img,
+	int color)
 {
-	double	ray_and_view_diff;
-	double	diff_in_radians;
-
-	ray_and_view_diff = player->viewing_angle - player->curr_r_angle;
-	diff_in_radians = degrees_to_rad(ray_and_view_diff);
-	player->curr_r_length *= cos(diff_in_radians);
-}
-
-static void	determine_texture_of_wall(t_column *column, t_player_res *player,
-	t_mlx_res *mlx_res)
-{
-	if (column->e_wall_type == NORTH)
+	while (column->y < wall_start_position)
 	{
-		column->texture = &mlx_res->north;
-		column->texture->offset[X]
-			= (int)player->curr_h_wall_intersection[X] % WORLD_SIDE_LENGTH;
+		draw_pixel(img, column->nbr, column->y, color);
+		column->y += 1;
 	}
-	else if (column->e_wall_type == SOUTH)
-	{
-		column->texture = &mlx_res->south;
-		column->texture->offset[X]
-			= (int)player->curr_h_wall_intersection[X] % WORLD_SIDE_LENGTH;
-	}
-	else if (column->e_wall_type == WEST)
-	{
-		column->texture = &mlx_res->west;
-		column->texture->offset[X]
-			= (int)player->curr_v_wall_intersection[Y] % WORLD_SIDE_LENGTH;
-	}
-	else
-	{
-		column->texture = &mlx_res->east;
-		column->texture->offset[X]
-			= (int)player->curr_v_wall_intersection[Y] % WORLD_SIDE_LENGTH;
-	}
-	column->texture->offset[Y] = 0;
-}
-
-static void	draw_pixel(t_img *img, int x, int y, int color)
-{
-	char	*dst;
-
-	dst = img->addr + (y * img->size_line) + (x * (img->bits_per_pixel / 8));
-	*((unsigned int*)dst) = color;
 }
 
 static void	draw_wall_slice(int projected_wall_height, t_mlx_res *mlx_res,
@@ -68,7 +30,7 @@ static void	draw_wall_slice(int projected_wall_height, t_mlx_res *mlx_res,
 	t_texture	*texture;
 	double		texture_y_step;
 	double		texture_x_step;
-	
+
 	i = 0;
 	texture = column->texture;
 	texture_y_step = (double)texture->size[Y] / projected_wall_height;
@@ -78,9 +40,9 @@ static void	draw_wall_slice(int projected_wall_height, t_mlx_res *mlx_res,
 		texture->offset[Y] += wall_units_outside_window * texture_y_step;
 	while (i < projected_wall_height && column->y < mlx_res->window_size[Y])
 	{
-		color = *((unsigned int*)(texture->addr
-			+ (int)texture->offset[Y] * texture->size_line
-			+ (int)texture->offset[X] * (texture->bits_per_pixel / 8)));
+		color = *((unsigned int *)(texture->addr
+					+ (int)texture->offset[Y] * texture->size_line
+					+ (int)texture->offset[X] * (texture->bits_per_pixel / 8)));
 		draw_pixel(&mlx_res->img, column->nbr, column->y, color);
 		column->y += 1;
 		i += 1;
@@ -88,15 +50,25 @@ static void	draw_wall_slice(int projected_wall_height, t_mlx_res *mlx_res,
 	}
 }
 
-static void	draw_column(t_mlx_res *mlx_res, t_player_res *player, t_map_res *map_res,
-	t_column *column)
+static void	draw_floor(t_column *column, int window_height, t_img *img,
+	int color)
+{
+	while (column->y < window_height)
+	{
+		draw_pixel(img, column->nbr, column->y, color);
+		column->y += 1;
+	}
+}
+
+static void	draw_column(t_mlx_res *mlx_res, t_player_res *player,
+	t_map_res *map_res, t_column *column)
 {
 	int	projected_wall_height;
 	int	wall_start_position;
 	int	wall_units_outside_window;
-	
+
 	projected_wall_height = round((WORLD_SIDE_LENGTH / player->curr_r_length)
-		* player->d_to_proj_plane);
+			* player->d_to_proj_plane);
 	wall_start_position = (mlx_res->window_size[Y] / 2)
 		- (projected_wall_height / 2);
 	if (wall_start_position < 0)
@@ -107,19 +79,11 @@ static void	draw_column(t_mlx_res *mlx_res, t_player_res *player, t_map_res *map
 	else
 		wall_units_outside_window = 0;
 	column->y = 0;
-	while (column->y < wall_start_position)
-	{
-		draw_pixel(&mlx_res->img, column->nbr, column->y, map_res->ceiling);
-		column->y += 1;
-	}
+	draw_ceiling(column, wall_start_position, &mlx_res->img, map_res->ceiling);
 	determine_texture_of_wall(column, player, mlx_res);
 	draw_wall_slice(projected_wall_height, mlx_res, column,
 		wall_units_outside_window);
-	while (column->y < mlx_res->window_size[Y])
-	{
-		draw_pixel(&mlx_res->img, column->nbr, column->y, map_res->floor);
-		column->y += 1;
-	}
+	draw_floor(column, mlx_res->window_size[Y], &mlx_res->img, map_res->floor);
 }
 
 void	render_frame(t_player_res *player, t_mlx_res *mlx_res,
@@ -140,5 +104,6 @@ void	render_frame(t_player_res *player, t_mlx_res *mlx_res,
 			= normalize_angle_in_degrees(player->curr_r_angle);
 		column.nbr += 1;
 	}
-	mlx_put_image_to_window(mlx_res->mlx_id, mlx_res->win, mlx_res->img.id, 0, 0);
+	mlx_put_image_to_window(mlx_res->mlx_id, mlx_res->win, mlx_res->img.id,
+		0, 0);
 }
