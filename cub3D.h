@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 17:38:48 by elara-va          #+#    #+#             */
-/*   Updated: 2026/12/02 19:27:37 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/12/02 20:31:33 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,9 @@
 # define COLLISION_MARGIN 16 // At least 1. Needed so that a ray length
 // of less than 1 doesn't result in a division by 0
 # define MALLOC_FAILURE -2
+# define INVALID_KEY -1
 # define INVALID_MOVEMENT -2
+# define PLAYER_WAS_NOT_MOVED -1
 
 // Things to free/close/destroy
 // -mlx_id

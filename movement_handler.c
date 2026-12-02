@@ -6,11 +6,27 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/23 20:04:56 by elara-va          #+#    #+#             */
-/*   Updated: 2026/12/02 19:26:29 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/12/02 20:57:55 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "cub3D.h"
+
+int	determine_angle_of_mov(int keycode, int viewing_angle, double *angle_of_mov)
+{
+	if (keycode == XK_a)
+		*angle_of_mov = viewing_angle + 90;
+	else if (keycode == XK_w)
+		*angle_of_mov = viewing_angle;
+	else if (keycode == XK_d)
+		*angle_of_mov = viewing_angle - 90;
+	else if (keycode == XK_s)
+		*angle_of_mov = viewing_angle - 180;
+	else
+		return (INVALID_KEY);
+	*angle_of_mov = normalize_angle_in_degrees(*angle_of_mov);
+	return (0);
+}
 
 static int	determine_x(t_player_res *player, char **map, double angle_of_mov)
 {
@@ -98,6 +114,10 @@ static int	determine_y(t_player_res *player, char **map, double angle_of_mov)
 	return (-1);
 }
 
+// LEFT OFF HERE: declare grid_coords here instead, as well as x and y steps
+// First check if the potential new coords +- the collision margin are valid,
+// if not, use the current approach to define each coordinate separately
+// Keep the managment of ret in mind
 static int	determine_new_coords(t_player_res *player, t_map_res *map_res,
 	double angle_of_mov)
 {
@@ -108,10 +128,21 @@ static int	determine_new_coords(t_player_res *player, t_map_res *map_res,
 	return (ret);
 }
 
+int	move_player(int keycode, t_params *params_ptr)
+{
+	double		angle_of_mov;
+
+	if (determine_angle_of_mov(keycode, params_ptr->player->viewing_angle,
+			&angle_of_mov) == INVALID_KEY
+			|| determine_new_coords(params_ptr->player, params_ptr->map_res,
+				angle_of_mov) == INVALID_MOVEMENT)
+		return (PLAYER_WAS_NOT_MOVED);
+	return (0);
+}
+
 int	movement(int keycode, void *params)
 {
 	t_params	*params_ptr;
-	double		angle_of_mov;
 
 	params_ptr = params;
 	if (keycode == XK_Left)
@@ -126,23 +157,8 @@ int	movement(int keycode, void *params)
 		params_ptr->player->viewing_angle
 			= normalize_angle_in_degrees(params_ptr->player->viewing_angle);
 	}
-	else
-	{
-		if (keycode == XK_a)
-			angle_of_mov = params_ptr->player->viewing_angle + 90;
-		else if (keycode == XK_w)
-			angle_of_mov = params_ptr->player->viewing_angle;
-		else if (keycode == XK_d)
-			angle_of_mov = params_ptr->player->viewing_angle - 90;
-		else if (keycode == XK_s)
-			angle_of_mov = params_ptr->player->viewing_angle - 180;
-		else
-			return (0);
-		angle_of_mov = (int)normalize_angle_in_degrees((double)angle_of_mov);
-		if (determine_new_coords(params_ptr->player, params_ptr->map_res,
-				angle_of_mov) == INVALID_MOVEMENT)
-			return (0);
-	}
+	else if (move_player(keycode, params_ptr) == PLAYER_WAS_NOT_MOVED)
+		return (0);
 	render_frame(params_ptr->player, params_ptr->mlx_res, params_ptr->map_res);
 	return (0);
 }
