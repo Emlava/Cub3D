@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 17:38:48 by elara-va          #+#    #+#             */
-/*   Updated: 2026/12/02 20:31:33 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/12/03 12:39:56 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,8 @@
 // of less than 1 doesn't result in a division by 0
 # define MALLOC_FAILURE -2
 # define INVALID_KEY -1
+# define INVALID_NEW_X -1
+# define INVALID_NEW_Y -1
 # define INVALID_MOVEMENT -2
 # define PLAYER_WAS_NOT_MOVED -1
 
@@ -158,14 +160,14 @@ void	store_map(char *line, t_map_res *map_res, int fd);
 // parsing/parse_map.c
 void	parse_map(t_map_res *map_res, t_player_res *player);
 
-// parsing/map_utils.c
+// parsing/map_helpers.c
 void	manage_malloc_failure(t_map_res *map_res, t_map_buff *map_buff);
 t_bool	orthogonal_space(char **map, int x, int y);
 t_bool	row_is_empty(char *line);
 void	check_player_is_present(int player_coord_x, t_map_res *map_res);
 void	remove_trailing_empty_rows(t_map_res *map_res, int y);
 
-// parsing/field_utils.c
+// parsing/field_helpers.c
 t_bool	line_is_not_map(char *line);
 void	ignore_white_space(char **line);
 t_bool	empty_spaces_in_path(char *path);
@@ -192,11 +194,11 @@ void	check_horizontal_intersections(t_player_res *player, t_map_res *map_res,
 void	check_vertical_intersections(t_player_res *player, t_map_res *map_res,
 			double ray_angle_in_rad);
 
-// rendering/ray_utils.c
+// rendering/ray_helper.c
 t_bool	is_inside_the_map(int grid_coords[2], t_map_res *map_res,
 			double intersection[2]);
 
-// rendering/frame_utils.c
+// rendering/frame_helpers.c
 void	correct_fishbowl_effect(t_player_res *player);
 void	determine_texture_of_wall(t_column *column, t_player_res *player,
 			t_mlx_res *mlx_res);
@@ -213,6 +215,16 @@ void	clean_and_exit(t_mlx_res *mlx_res, t_map_res *map_res, int exit_status);
 
 // movement_handler.c
 int		movement(int keycode, void *params);
+
+// movement_handler_helpers.c
+int		determine_x_facing_west(t_player_res *player, char **map,
+			double x_step);
+int		determine_x_facing_east(t_player_res *player, char **map,
+			double x_step);
+int		determine_y_facing_north(t_player_res *player, char **map,
+			double y_step);
+int		determine_y_facing_south(t_player_res *player, char **map,
+			double y_step);
 
 // exit_handlers.c
 int		esc_exit(int keycode, void *params);
