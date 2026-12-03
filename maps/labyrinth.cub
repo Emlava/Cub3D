@@ -1,5 +1,5 @@
-NO    	 maps/textures/pines_1.xpm
-SO  	maps/textures/pines_2.xpm
+NO maps/textures/pines_1.xpm
+SO maps/textures/pines_2.xpm
 WE maps/textures/pines_3.xpm
 EA maps/textures/pines_4.xpm
 C 10,0,30
@@ -17,6 +17,3 @@ F 5,10,0
 1011111111111111101
 1000000000000000001
 1111111111111111111
-
-
-

@@ -1,5 +1,5 @@
-NO    	 maps/textures/G1.xpm
-SO  	maps/textures/G2.xpm
+NO maps/textures/G1.xpm
+SO maps/textures/G2.xpm
 WE maps/textures/G3.xpm
 EA maps/textures/Dewey.xpm
 C 0,0,45
@@ -15,6 +15,3 @@ F 32,32,32
 1000000000000000000000001
 1000000000000000000000001
 1111111111111111111111111
-
-
-

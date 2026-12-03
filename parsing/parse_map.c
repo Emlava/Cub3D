@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/02 10:33:15 by elara-va          #+#    #+#             */
-/*   Updated: 2026/12/02 18:19:04 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/12/03 17:58:57 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,11 +35,19 @@ static void	check_enclosure(t_map_res *map_res, int x, int y,
 	}
 }
 
-static void	set_players_position(int x, int y, t_player_res *player,
-	char direction)
+static void	set_players_position(int map_grid_coords[2], t_player_res *player,
+	char direction, t_map_res *map_res)
 {
-	player->coords[X] = (WORLD_SIDE_LENGTH * x) + (WORLD_SIDE_LENGTH / 2);
-	player->coords[Y] = (WORLD_SIDE_LENGTH * y) + (WORLD_SIDE_LENGTH / 2);
+	if (player->coords[X] != -1)
+	{
+		free_map_res(map_res);
+		ft_dprintf(2, "Error\nMore than one player found in the map\n");
+		exit (EXIT_FAILURE);
+	}
+	player->coords[X] = (WORLD_SIDE_LENGTH * map_grid_coords[X])
+		+ (WORLD_SIDE_LENGTH / 2);
+	player->coords[Y] = (WORLD_SIDE_LENGTH * map_grid_coords[Y])
+		+ (WORLD_SIDE_LENGTH / 2);
 	if (direction == 'N')
 		player->viewing_angle = 90;
 	else if (direction == 'S')
@@ -63,9 +71,9 @@ static void	parse_row(t_map_res *map_res, int row, int curr_file_line,
 		if (value == '0')
 			check_enclosure(map_res, i, row, curr_file_line);
 		else if ((value == 'N' || value == 'S' || value == 'W'
-				|| value == 'E') && player->coords[X] == -1)
+				|| value == 'E'))
 		{
-			set_players_position(i, row, player, value);
+			set_players_position((int [2]){i, row}, player, value, map_res);
 			map_res->map[row][i] = '0';
 			continue ;
 		}
