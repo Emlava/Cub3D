@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 17:38:48 by elara-va          #+#    #+#             */
-/*   Updated: 2026/12/03 12:39:56 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/12/03 12:43:31 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,8 +46,8 @@
 # define PLAYER_WAS_NOT_MOVED -1
 
 // Things to free/close/destroy
-// -mlx_id
-// -win;
+// -mlx_id (destroy and free)
+// -win
 // -img
 // -Everything from map_res
 // -fd
