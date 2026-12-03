@@ -22,11 +22,14 @@ Use the **W**, **A**, **S**, and **D** keys to move the point of view (walk) thr
 #### .cub file
 The .cub file needs to include the paths to .xpm images to be used as the textures of the walls. Each path must be preceded by an identifier  
 indicating the wall to which it will be applied: NO for the north wall, SO for the south wall, WE for the west wall, and EA for the east wall.  
-One color has to be given for the ceiling, and one for the floor. They also have to be preceded by an identifier: C for the ceiling and F for the floor. The colors have to be given in RGB format in the following manner: _<0-255>, <0-255>, <0-255>_.
+One color has to be given for the ceiling, and one for the floor. They also have to be preceded by an identifier: C for the ceiling and F for  
+the floor. The colors have to be given in RGB format in the following manner: _<0-255>, <0-255>, <0-255>_.
 
-At the end of the .cub file, a grid map must be included, consisting of only 7 possible characters: 0 for a walkable space, 1 for a wall, N, S, W or E (as in cardinal points) for the player's starting position and spawning orientation, and ' ' (space) for an empty space.
+At the end of the .cub file, a grid map must be included, consisting of only 7 possible characters: 0 for a walkable space, 1 for a wall,  
+N, S, W or E (as in cardinal points) for the player's starting position and spawning orientation, and ' ' (space) for an empty space.
 
-Note that the map has to be enclosed (surrounded by 1s), there has to be one player, and any empty spaces (' ') must be either outside the enclosed map or surrounded by 1s. There are some maps and textures provided in this repository, which you can find inside the _maps_ folder.
+Note that the map has to be enclosed (surrounded by 1s), there has to be one player, and any empty spaces (' ') must be either outside the  
+enclosed map or surrounded by 1s. There are some maps and textures provided in this repository, which you can find inside the _maps_ folder.
 
 ## Resources
 - Ray-Casting Tutorial For Game Development And Other Purposes by F. Permadi  
