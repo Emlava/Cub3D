@@ -6,7 +6,7 @@
 /*   By: elara-va <elara-va@student.42belgium.be    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/18 17:41:02 by elara-va          #+#    #+#             */
-/*   Updated: 2026/12/01 21:46:34 by elara-va         ###   ########.fr       */
+/*   Updated: 2026/12/03 14:55:02 by elara-va         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,4 +68,5 @@ int	main(int ac, char *av[])
 	render_frame(&player, &mlx_res, &map_res);
 	set_hooks(&params);
 	mlx_loop(mlx_res.mlx_id);
+	return (0);
 }
